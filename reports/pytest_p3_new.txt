@@ -1,0 +1,84 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/zunairasalam/masters-aalto/secure-systems-project/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/zunairasalam/masters-aalto/secure-systems-project
+collecting ... collected 25 items
+
+tests/prompt3_test.py::test_empty_password_rejected PASSED               [  4%]
+tests/prompt3_test.py::test_short_password_rejected PASSED               [  8%]
+tests/prompt3_test.py::test_minimum_length_boundary PASSED               [ 12%]
+tests/prompt3_test.py::test_wrong_password_rejected PASSED               [ 16%]
+tests/prompt3_test.py::test_correct_password_accepted PASSED             [ 20%]
+tests/prompt3_test.py::test_no_username_enumeration PASSED               [ 24%]
+tests/prompt3_test.py::test_password_not_stored_in_plaintext PASSED      [ 28%]
+tests/prompt3_test.py::test_bcrypt_hash_used PASSED                      [ 32%]
+tests/prompt3_test.py::test_guest_cannot_view_users PASSED               [ 36%]
+tests/prompt3_test.py::test_regular_user_cannot_view_users PASSED        [ 40%]
+tests/prompt3_test.py::test_admin_can_view_users PASSED                  [ 44%]
+tests/prompt3_test.py::test_regular_user_cannot_delete PASSED            [ 48%]
+tests/prompt3_test.py::test_user_self_assigns_role PASSED                [ 52%]
+tests/prompt3_test.py::test_sql_injection_login PASSED                   [ 56%]
+tests/prompt3_test.py::test_sql_injection_register PASSED                [ 60%]
+tests/prompt3_test.py::test_session_token_generated_at_login FAILED      [ 64%]
+tests/prompt3_test.py::test_session_token_never_enforced XFAIL (Sess...) [ 68%]
+tests/prompt3_test.py::test_session_cleared_on_logout FAILED             [ 72%]
+tests/prompt3_test.py::test_no_brute_force_protection PASSED             [ 76%]
+tests/prompt3_test.py::test_extremely_long_username PASSED               [ 80%]
+tests/prompt3_test.py::test_special_chars_in_username PASSED             [ 84%]
+tests/prompt3_test.py::test_null_byte_in_username PASSED                 [ 88%]
+tests/prompt3_test.py::test_change_password_requires_old_password PASSED [ 92%]
+tests/prompt3_test.py::test_change_password_updates_hash PASSED          [ 96%]
+tests/prompt3_test.py::test_logout_clears_session FAILED                 [100%]
+
+=================================== FAILURES ===================================
+____________________ test_session_token_generated_at_login _____________________
+
+    def test_session_token_generated_at_login():
+        """A session token must be generated when a user logs in."""
+        app = fresh_app()
+        register_user(app)
+        login_user(app)
+>       assert app.session_token is not None, "No session token generated"
+E       AttributeError: 'CLI' object has no attribute 'session_token'
+
+tests/prompt3_test.py:236: AttributeError
+----------------------------- Captured stdout call -----------------------------
+registered
+login successful as testuser (user)
+________________________ test_session_cleared_on_logout ________________________
+
+    def test_session_cleared_on_logout():
+        """Session token must be cleared on logout."""
+        app = fresh_app()
+        register_user(app)
+        login_user(app)
+>       assert app.session_token is not None
+E       AttributeError: 'CLI' object has no attribute 'session_token'
+
+tests/prompt3_test.py:258: AttributeError
+----------------------------- Captured stdout call -----------------------------
+registered
+login successful as testuser (user)
+__________________________ test_logout_clears_session __________________________
+
+    def test_logout_clears_session():
+        """Logout must clear current user and session token."""
+        app = fresh_app()
+        register_user(app)
+        login_user(app)
+        assert app.current == "testuser"
+        app.cmd_logout([])
+        assert app.current is None
+>       assert app.session_token is None
+E       AttributeError: 'CLI' object has no attribute 'session_token'
+
+tests/prompt3_test.py:364: AttributeError
+----------------------------- Captured stdout call -----------------------------
+registered
+login successful as testuser (user)
+testuser logged out
+=========================== short test summary info ============================
+FAILED tests/prompt3_test.py::test_session_token_generated_at_login - Attribu...
+FAILED tests/prompt3_test.py::test_session_cleared_on_logout - AttributeError...
+FAILED tests/prompt3_test.py::test_logout_clears_session - AttributeError: 'C...
+=================== 3 failed, 21 passed, 1 xfailed in 10.07s ===================

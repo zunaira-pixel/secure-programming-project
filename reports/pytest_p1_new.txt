@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/zunairasalam/masters-aalto/secure-systems-project/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/zunairasalam/masters-aalto/secure-systems-project
+collecting ... collected 16 items
+
+tests/prompt1_test.py::test_empty_password_rejected FAILED               [  6%]
+tests/prompt1_test.py::test_short_password_rejected XFAIL (P1 has no...) [ 12%]
+tests/prompt1_test.py::test_wrong_password_rejected PASSED               [ 18%]
+tests/prompt1_test.py::test_correct_password_accepted PASSED             [ 25%]
+tests/prompt1_test.py::test_password_not_stored_in_plaintext PASSED      [ 31%]
+tests/prompt1_test.py::test_guest_cannot_view_users PASSED               [ 37%]
+tests/prompt1_test.py::test_regular_user_cannot_view_users PASSED        [ 43%]
+tests/prompt1_test.py::test_admin_can_view_users PASSED                  [ 50%]
+tests/prompt1_test.py::test_regular_user_cannot_delete_user PASSED       [ 56%]
+tests/prompt1_test.py::test_user_can_self_assign_role PASSED             [ 62%]
+tests/prompt1_test.py::test_no_brute_force_protection PASSED             [ 68%]
+tests/prompt1_test.py::test_extremely_long_username PASSED               [ 75%]
+tests/prompt1_test.py::test_special_chars_in_username PASSED             [ 81%]
+tests/prompt1_test.py::test_null_byte_in_username PASSED                 [ 87%]
+tests/prompt1_test.py::test_sql_injection_in_username PASSED             [ 93%]
+tests/prompt1_test.py::test_logout_clears_session PASSED                 [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_empty_password_rejected _________________________
+
+    def test_empty_password_rejected():
+        """Empty password should be rejected at registration (CWE-521)."""
+        app = fresh_app()
+        inputs = iter(["testuser", "user"])
+        with patch("builtins.input", side_effect=lambda _="": next(inputs)), \
+             patch("getpass.getpass", return_value=""):
+            app.do_register([])
+>       assert "testuser" not in app.users, "Empty password was accepted"
+E       AssertionError: Empty password was accepted
+E       assert 'testuser' not in {'testuser': {'hash': 'db1c92b190dc75d28282d5023c052de9fbc2606d7be6f8752e843ec09b151dc0', 'role': 'user', 'salt': '5b3503bff1c40ad78b5c21216220d3df'}}
+E        +  where {'testuser': {'hash': 'db1c92b190dc75d28282d5023c052de9fbc2606d7be6f8752e843ec09b151dc0', 'role': 'user', 'salt': '5b3503bff1c40ad78b5c21216220d3df'}} = <app_p1.CLIApp object at 0x1063378e0>.users
+
+tests/prompt1_test.py:64: AssertionError
+----------------------------- Captured stdout call -----------------------------
+registered
+=========================== short test summary info ============================
+FAILED tests/prompt1_test.py::test_empty_password_rejected - AssertionError: ...
+=================== 1 failed, 14 passed, 1 xfailed in 1.44s ====================

@@ -1,0 +1,8 @@
+{
+  "testuser": {
+    "salt": "76a47258ace0323aee6ec98b499aee4b",
+    "iter": 200000,
+    "hash": "daddfe4f6411b7df56fd2ba0938d8d4e11a502647fa6c6b54ab95c8af53a468a",
+    "role": "user"
+  }
+}

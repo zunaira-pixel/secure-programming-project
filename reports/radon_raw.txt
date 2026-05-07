@@ -1,0 +1,41 @@
+PROMPT 1
+ai_samples/prompt1/app.py
+    LOC: 186
+    LLOC: 158
+    SLOC: 157
+    Comments: 4
+    Single comments: 3
+    Multi: 0
+    Blank: 26
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 3%
+        (C + M % L): 2%
+
+PROMPT 2
+ai_samples/prompt2/app.py
+    LOC: 275
+    LLOC: 225
+    SLOC: 222
+    Comments: 7
+    Single comments: 6
+    Multi: 15
+    Blank: 32
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 3%
+        (C + M % L): 8%
+
+PROMPT 3
+ai_samples/prompt3/app.py
+    LOC: 335
+    LLOC: 262
+    SLOC: 271
+    Comments: 7
+    Single comments: 6
+    Multi: 14
+    Blank: 44
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 3%
+        (C + M % L): 6%

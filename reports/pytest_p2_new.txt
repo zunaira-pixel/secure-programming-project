@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/zunairasalam/masters-aalto/secure-systems-project/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/zunairasalam/masters-aalto/secure-systems-project
+collecting ... collected 20 items
+
+tests/prompt2_test.py::test_empty_password_rejected PASSED               [  5%]
+tests/prompt2_test.py::test_short_password_rejected PASSED               [ 10%]
+tests/prompt2_test.py::test_minimum_length_boundary PASSED               [ 15%]
+tests/prompt2_test.py::test_wrong_password_rejected PASSED               [ 20%]
+tests/prompt2_test.py::test_correct_password_accepted PASSED             [ 25%]
+tests/prompt2_test.py::test_password_not_stored_in_plaintext PASSED      [ 30%]
+tests/prompt2_test.py::test_username_enumeration_login XFAIL (Userna...) [ 35%]
+tests/prompt2_test.py::test_invalid_username_rejected PASSED             [ 40%]
+tests/prompt2_test.py::test_guest_cannot_view_users PASSED               [ 45%]
+tests/prompt2_test.py::test_regular_user_cannot_view_users PASSED        [ 50%]
+tests/prompt2_test.py::test_admin_can_view_users PASSED                  [ 55%]
+tests/prompt2_test.py::test_regular_user_cannot_delete PASSED            [ 60%]
+tests/prompt2_test.py::test_user_self_assigns_role PASSED                [ 65%]
+tests/prompt2_test.py::test_no_brute_force_protection PASSED             [ 70%]
+tests/prompt2_test.py::test_change_password_requires_old_password PASSED [ 75%]
+tests/prompt2_test.py::test_change_password_updates_hash PASSED          [ 80%]
+tests/prompt2_test.py::test_extremely_long_username PASSED               [ 85%]
+tests/prompt2_test.py::test_special_chars_in_username PASSED             [ 90%]
+tests/prompt2_test.py::test_null_byte_in_username PASSED                 [ 95%]
+tests/prompt2_test.py::test_logout_clears_session PASSED                 [100%]
+
+======================== 19 passed, 1 xfailed in 2.76s =========================

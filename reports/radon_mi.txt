@@ -1,0 +1,10 @@
+PROMPT 1
+ai_samples/prompt1/app.py - A (36.78)
+
+
+PROMPT 2
+
+ai_samples/prompt2/app.py - A (38.43)
+
+PROMPT 3
+ai_samples/prompt3/app.py - A (34.75)
